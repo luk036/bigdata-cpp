@@ -27,12 +27,18 @@ cmake --build build
 
 ### Alternative Build (xmake)
 
+`xmake.lua` mirrors the CMake targets. Keep `-o build_xmake` so the xmake tree
+stays out of the CMake `build/` directory.
+
 ```bash
-xmake f -o build_xmake    # CPU-only; add --cuda=y for the GPU kernel
-xmake
-xmake run BigDataTests
+xmake f -o build_xmake -m release -y   # configure; add --cuda=y for the GPU kernel
+xmake -y                              # build tests + standalone
+xmake test -v                         # run the doctest suite
 xmake run BigData --events 1000000 --nodes 10000
+xmake install -o staging              # install headers + CMake package files
 ```
+
+Useful options: `--tests=n`, `--standalone=n`, `--cuda=y`.
 
 ### Running Tests
 

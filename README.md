@@ -79,6 +79,21 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+### Build with xmake
+
+An equivalent `xmake.lua` is provided for the [xmake](https://xmake.io) build
+system. Its options mirror the CMake switches.
+
+```bash
+xmake f -m release -y           # configure (CPU-only)
+xmake -y                        # build tests + standalone
+xmake test -v                   # run the doctest suite
+xmake f -m release -y --cuda=y  # optional CUDA HyperLogLog kernel
+xmake install -o staging        # install headers + CMake package files
+```
+
+Useful options: `--tests=n`, `--standalone=n`, `--cuda=y`.
+
 ### Build and run the standalone target
 
 ```bash
